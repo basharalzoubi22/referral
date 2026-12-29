@@ -12,13 +12,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install flask requests
-      - name: Start API and run test
+            - name: Start API and run test
         run: |
-          python app.py &
-          for i in $(seq 1 15); do
+          python app.py > server.log 2>&1 &
+          for i in $(seq 1 10); do
             if curl -s http://127.0.0.1:5000/api/stats/test >/dev/null; then
               break
             fi
             sleep 1
           done
+          echo "=== SERVER LOG ==="
+          cat server.log
+          echo "=================="
           python test_bot.py
