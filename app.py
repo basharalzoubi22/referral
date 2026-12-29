@@ -5,9 +5,8 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-
-BASE_URL = "👀 Literally one tap away
-https://temu.com/u/Ua4nXrNxfqI1jr"
+# الرابط الأساسي لموقعك فقط
+BASE_URL = "https://temu.com/u/UUjtudc9t71IFntV"
 DB_NAME = "referrals.db"
 REFERRALS_PER_REWARD = 5  # كل 5 إحالات مؤكدة = جائزة واحدة
 
